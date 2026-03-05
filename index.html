@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise</title>
+
+<style>
+
+body{
+background:#0b0b0b;
+font-family:Arial;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+flex-direction:column;
+text-align:center;
+overflow:hidden;
+margin:0;
+}
+
+#countdown{
+font-size:26px;
+margin-bottom:15px;
+}
+
+.neon{
+font-size:40px;
+color:white;
+text-shadow:
+0 0 5px #ff2e63,
+0 0 10px #ff2e63,
+0 0 20px #ff2e63,
+0 0 40px #ff2e63,
+0 0 80px #ff2e63;
+display:none;
+margin-bottom:20px;
+}
+
+.chat{
+background:#111;
+padding:25px;
+border-radius:15px;
+width:350px;
+min-height:200px;
+box-shadow:0px 0px 25px rgba(255,0,100,0.3);
+}
+
+.message{
+background:#262626;
+padding:12px;
+border-radius:10px;
+margin:10px 0;
+text-align:left;
+display:none;
+}
+
+button{
+margin-top:25px;
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#ff2e63;
+color:white;
+cursor:pointer;
+display:none;
+}
+
+.final{
+display:none;
+font-size:22px;
+max-width:500px;
+animation:fade 3s;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+#secretPage{
+display:none;
+margin-top:20px;
+max-width:500px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="countdown"></div>
+
+<h1 id="neonName" class="neon">Happy 17th Birthday Vidhyaa</h1>
+
+<div class="chat" id="chat"></div>
+
+<button id="giftBtn" onclick="openGift()">Open Your Gift</button>
+
+<div class="final" id="finalMessage">
+
+<h1>Happy 17th Birthday</h1>
+
+<p>
+
+Today is not just another day...
+
+Today the world celebrates someone truly special.
+
+Someone kind.  
+Someone beautiful.  
+Someone who makes life brighter.
+
+And that person is <b>you</b>.
+
+I just want to say thank you...
+
+For being in my life.  
+For making ordinary days feel special.  
+For being exactly who you are.
+
+</p>
+
+<h2 id="love"></h2>
+
+<button onclick="openSecret()">Secret Message</button>
+
+</div>
+
+<div id="secretPage">
+
+<h2>My Secret For You</h2>
+
+<p>
+
+Out of billions of people in this world...
+
+Somehow life brought me to you.
+
+And that is something I will always be grateful for.
+
+</p>
+
+<p>
+
+No matter where life takes us...
+
+I will always wish happiness for you.
+
+</p>
+
+<h3>You are truly special to me.</h3>
+
+<p>Happy 17th Birthday again.</p>
+
+</div>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4f3cbe5c43.mp3?filename=romantic-piano-ambient-110624.mp3">
+</audio>
+
+<script>
+
+/* COUNTDOWN */
+
+function updateCountdown(){
+
+let now=new Date();
+let midnight=new Date();
+midnight.setHours(24,0,0,0);
+
+let diff=midnight-now;
+
+if(diff<=0){
+
+document.getElementById("countdown").innerHTML="It's Midnight!";
+document.getElementById("neonName").style.display="block";
+
+clearInterval(timer);
+
+setTimeout(typeMessage,1500);
+
+}else{
+
+let h=Math.floor(diff/1000/60/60);
+let m=Math.floor(diff/1000/60)%60;
+let s=Math.floor(diff/1000)%60;
+
+document.getElementById("countdown").innerHTML=
+"Birthday Surprise Starts In: "+h+"h "+m+"m "+s+"s";
+
+}
+
+}
+
+let timer=setInterval(updateCountdown,1000);
+
+
+/* AUTO CHAT */
+
+const messages=[
+
+"Hey Vidhu...",
+"I wanted to tell you something today.",
+"Today is a very special day.",
+"Because today someone amazing was born.",
+"And that person is you.",
+"You make the world brighter.",
+"And you make my life happier.",
+"So I prepared a small surprise for you..."
+
+];
+
+let i=0;
+
+function typeMessage(){
+
+if(i < messages.length){
+
+let chat=document.getElementById("chat");
+
+let msg=document.createElement("div");
+msg.className="message";
+chat.appendChild(msg);
+
+let text=messages[i];
+let j=0;
+
+msg.style.display="block";
+
+let typing=setInterval(function(){
+
+msg.innerHTML+=text.charAt(j);
+j++;
+
+if(j>=text.length){
+clearInterval(typing);
+i++;
+setTimeout(typeMessage,1200);
+}
+
+},40);
+
+}else{
+
+document.getElementById("giftBtn").style.display="block";
+
+}
+
+}
+
+
+/* OPEN GIFT */
+
+function openGift(){
+
+document.querySelector(".chat").style.display="none";
+document.getElementById("giftBtn").style.display="none";
+document.getElementById("countdown").style.display="none";
+
+document.getElementById("finalMessage").style.display="block";
+
+confetti();
+
+loveAnimation();
+
+}
+
+
+/* LOVE TEXT */
+
+function loveAnimation(){
+
+let text="I LOVE YOU";
+let i=0;
+
+let target=document.getElementById("love");
+
+let typing=setInterval(function(){
+
+target.innerHTML+=text.charAt(i);
+i++;
+
+if(i>=text.length){
+clearInterval(typing);
+}
+
+},120);
+
+}
+
+
+/* SECRET MESSAGE */
+
+function openSecret(){
+
+let code=prompt("Enter the secret code");
+
+if(code==="1709"){
+
+document.getElementById("secretPage").style.display="block";
+
+}else{
+
+alert("Wrong code");
+
+}
+
+}
+
+
+/* CONFETTI */
+
+function confetti(){
+
+for(let i=0;i<80;i++){
+
+let c=document.createElement("div");
+
+c.style.position="fixed";
+c.style.width="8px";
+c.style.height="8px";
+c.style.background="hsl("+Math.random()*360+"deg,100%,50%)";
+c.style.top="-10px";
+c.style.left=Math.random()*100+"vw";
+c.style.opacity="0.8";
+c.style.transition="3s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+c.style.top="100vh";
+},50);
+
+setTimeout(()=>{
+c.remove();
+},3000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
